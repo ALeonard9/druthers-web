@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 import { contentSecurityPolicy } from './src/lib/contentSecurityPolicy';
 
 const nextConfig: NextConfig = {
+  // Suppress the default `X-Powered-By: Next.js` header.
+  poweredByHeader: false,
   // Standalone output is only for the Docker image (the Dockerfile sets
   // DOCKER_BUILD=1). It breaks `next start`/`next dev` locally, so gate it.
   output: process.env.DOCKER_BUILD ? 'standalone' : undefined,
